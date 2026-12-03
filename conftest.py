@@ -1,4 +1,7 @@
 import pytest
+import uuid
+from playwright.sync_api import Page
+from pages.register_page import RegisterPage
 
 
 @pytest.fixture(scope="session")
@@ -8,3 +11,14 @@ def browser_context_args(browser_context_args):
         **browser_context_args,
         "viewport": {"width": 1280, "height": 720},
     }
+
+
+@pytest.fixture
+def fresh_customer(page: Page):
+    register_page = RegisterPage(page)
+    register_page.open()
+    username = str(uuid.uuid4())[:8]
+    password = "ABCD1234"
+    register_page.register(username, password)
+    page.get_by_role("link", name="Log Out").click()
+    return {"username": username, "password": password}
