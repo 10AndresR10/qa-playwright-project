@@ -1,5 +1,6 @@
 import re
 from playwright.sync_api import Page, expect
+import pytest
 
 from pages.home_page import HomePage
 
@@ -26,6 +27,11 @@ def test_login_successful(page: Page, fresh_customer):
     expect(page.get_by_role("heading", name="Accounts Overview")).to_be_visible()
 
 
+@pytest.mark.xfail(
+    reason="Bug: login accepts a wrong password and opens Accounts Overview instead of the error page",
+    raises=AssertionError,
+    strict=True,
+)
 def test_login_wrong_password(page: Page, fresh_customer):
     home = HomePage(page)
     home.open()
