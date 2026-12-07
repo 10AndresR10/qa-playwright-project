@@ -16,11 +16,14 @@ def test_homepage_has_text(page: Page):
     expect(page.get_by_text("Customer Login")).to_be_visible()
 
 
-def test_login_successful(page: Page):
+def test_login_successful(page: Page, fresh_customer):
     home = HomePage(page)
     home.open()
-    home.login("Andres", "ABCD1234")
+    user = fresh_customer["username"]
+    password = fresh_customer["password"]
+    home.login(user, password)
     expect(page.get_by_text("Welcome", exact=True)).to_be_visible()
+    expect(page.get_by_role("heading", name="Accounts Overview")).to_be_visible()
 
 
 def test_login_wrong_password(page: Page):
