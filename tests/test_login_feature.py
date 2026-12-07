@@ -26,9 +26,10 @@ def test_login_successful(page: Page, fresh_customer):
     expect(page.get_by_role("heading", name="Accounts Overview")).to_be_visible()
 
 
-def test_login_wrong_password(page: Page):
+def test_login_wrong_password(page: Page, fresh_customer):
     home = HomePage(page)
     home.open()
-    home.login("Andres", "XYZ1234")
+    user = fresh_customer["username"]
+    home.login(user, "XYZ1234")
     expect(page.get_by_role("heading", name="Error!")).to_be_visible()
     expect(page.get_by_text("The username and password could not be verified.", exact=True)).to_be_visible()
