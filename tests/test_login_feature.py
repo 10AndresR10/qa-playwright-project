@@ -47,7 +47,7 @@ def test_logout_successful(page: Page, fresh_customer):
     page.get_by_role("link", name="Log Out").click()
     expect(page.get_by_role("heading", name="Customer Login")).to_be_visible()
     expect(page.get_by_role("heading", name="Accounts Overview")).not_to_be_visible()
-    expect(page.get_by_text("Welcome", exact=True)).not_to_be_visible()
+    expect(page.get_by_role("link", name="Log Out")).not_to_be_visible()
 
 
 @pytest.mark.parametrize(
