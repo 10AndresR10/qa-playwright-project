@@ -23,3 +23,14 @@ def fresh_customer(page: Page):
     expect(page.get_by_role("heading", name=f"Welcome {username}")).to_be_visible()
     page.get_by_role("link", name="Log Out").click()
     return {"username": username, "password": password}
+
+
+@pytest.fixture
+def make_password():
+    new_password = []
+
+    def _make_password(normal_password="Passw0rd!", sensitive_password="PASSW0RD!"):
+        password = {"normal_password": normal_password, "sensitive_password": sensitive_password}
+        new_password.append(password)
+        return password
+    yield _make_password

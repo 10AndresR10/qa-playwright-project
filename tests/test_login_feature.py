@@ -80,3 +80,11 @@ def test_account_pages_blocked_after_logout(page: Page, fresh_customer):
     expect(page.get_by_role("heading", name="Account Services")).not_to_be_visible()
     # Asked to log in
     expect(page.get_by_role("heading", name="Customer Login")).to_be_visible()
+
+
+def test_password_case_sensitive(page: Page, fresh_customer):
+    home = HomePage(page)
+    home.open()
+    username = fresh_customer("username")
+    password = fresh_customer["password"]
+    
