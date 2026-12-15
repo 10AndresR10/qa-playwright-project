@@ -29,7 +29,7 @@ def fresh_customer(page: Page):
 def make_password():
     new_password = []
 
-    def _make_password(normal_password="Passw0rd!", sensitive_password="PASSW0RD!"):
+    def _make_password(normal_password="ABCD1234", sensitive_password="abcd1234"):
         password = {"normal_password": normal_password, "sensitive_password": sensitive_password}
         new_password.append(password)
         return password

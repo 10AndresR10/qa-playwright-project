@@ -82,9 +82,12 @@ def test_account_pages_blocked_after_logout(page: Page, fresh_customer):
     expect(page.get_by_role("heading", name="Customer Login")).to_be_visible()
 
 
-def test_password_case_sensitive(page: Page, fresh_customer):
+def test_password_case_sensitive(page: Page, fresh_customer, make_password):
     home = HomePage(page)
     home.open()
-    username = fresh_customer("username")
-    password = fresh_customer["password"]
-    
+    username = fresh_customer["username"]
+    password = make_password()
+    sensitive_password = password["sensitive_password"]
+    home.login(username, sensitive_password)
+    expect(page.get_by_role("heading", name="Error!")).to_be_visible()
+    expect(page.get_by_text("The username and password could not be verified.", exact=True)).to_be_visible()

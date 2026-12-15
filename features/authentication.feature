@@ -44,8 +44,8 @@ Feature: Login and logout
 
   @TC_LOGIN_07 @medium @negative
   Scenario: Password is case-sensitive
-    Given I am a registered customer with password "Passw0rd!"
-    When I log in with my username and password "PASSW0RD!"
+    Given I am a registered customer whose password contains letters
+    When I log in with my username and my password with the letters in a different case
     Then I should see the error "The username and password could not be verified."
 
   @TC_LOGIN_08 @low @edge @needs_clarification
