@@ -4,6 +4,19 @@ from playwright.sync_api import Page, expect
 from pages.home_page import HomePage
 from pages.register_page import RegisterPage
 
+REQUIRED_FIELD_ERRORS = [
+    "First name is required.",
+    "Last name is required.",
+    "Address is required.",
+    "City is required.",
+    "State is required.",
+    "Zip Code is required.",
+    "Social Security Number is required.",
+    "Username is required.",
+    "Password is required.",
+    "Password confirmation is required.",
+]
+
 
 def test_register_new_customer(page: Page):
     home = HomePage(page)
@@ -16,3 +29,13 @@ def test_register_new_customer(page: Page):
     expect(page.get_by_role("heading", name=f"Welcome {user}")).to_be_visible()
     expect(page.get_by_text("Your account was created successfully. You are now logged in.", exact=True)).to_be_visible()
     expect(page.get_by_role("link", name="Log Out")).to_be_visible()
+
+
+def test_empty_form_shows_required_errors(page: Page):
+    home = HomePage(page)
+    home.open()
+    page.get_by_role("link", name="Register").click()
+    page.get_by_role("button", name="Register").click()
+    for message in REQUIRED_FIELD_ERRORS:
+        expect(page.get_by_text(message, exact=True)).to_be_visible()
+
