@@ -8,7 +8,7 @@ class RegisterPage:
     def open(self):
         self.page.goto("register.htm")
 
-    def register(self, username, password):
+    def register(self, username, password, confirm_password=None):
         self.page.locator("input[id='customer.firstName']").fill("Test")
         self.page.locator("input[id='customer.lastName']").fill("User")
         self.page.locator("input[id='customer.address.street']").fill("Steet false 123")
@@ -19,5 +19,7 @@ class RegisterPage:
         self.page.locator("input[id='customer.ssn']").fill("1234")
         self.page.locator("input[id='customer.username']").fill(username)
         self.page.locator("input[id='customer.password']").fill(password)
-        self.page.locator("input[id='repeatedPassword']").fill(password)
+        if confirm_password is None:
+            confirm_password = password
+        self.page.locator("input[id='repeatedPassword']").fill(confirm_password)
         self.page.locator("input[value='Register']").click()

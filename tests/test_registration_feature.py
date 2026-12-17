@@ -39,3 +39,14 @@ def test_empty_form_shows_required_errors(page: Page):
     for message in REQUIRED_FIELD_ERRORS:
         expect(page.get_by_text(message, exact=True)).to_be_visible()
 
+
+def test_password_confirmation_mismatch(page: Page):
+    home = HomePage(page)
+    home.open()
+    page.get_by_role("link", name="Register").click()
+    username = str(uuid.uuid4())[:8]
+    password = "ABCD1234"
+    wrong_password = "Different1!"
+    register_page = RegisterPage(page)
+    register_page.register(username, password, confirm_password=wrong_password)
+    expect(page.get_by_text("Passwords did not match.", exact=True)).to_be_visible()
