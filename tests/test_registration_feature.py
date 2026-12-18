@@ -50,3 +50,14 @@ def test_password_confirmation_mismatch(page: Page):
     register_page = RegisterPage(page)
     register_page.register(username, password, confirm_password=wrong_password)
     expect(page.get_by_text("Passwords did not match.", exact=True)).to_be_visible()
+
+
+def test_username_already_taken(page: Page, fresh_customer):
+    user = fresh_customer["username"]
+    password = fresh_customer["password"]
+    home = HomePage(page)
+    home.open()
+    page.get_by_role("link", name="Register").click()
+    register_page = RegisterPage(page)
+    register_page.register(user, password)
+    expect(page.get_by_text("This username already exists.", exact=True)).to_be_visible()
