@@ -67,4 +67,11 @@ def test_new_user_one_account(page: Page):
     home = HomePage(page)
     home.open()
     page.get_by_role("link", name="Register").click()
-
+    user = str(uuid.uuid4())[:8]
+    password = "ABCD1234"
+    register_page = RegisterPage(page)
+    register_page.register(user, password)
+    page.get_by_role("link", name="Accounts Overview").click()
+    expect(page.locator("#accountTable tbody a")).to_have_count(1)
+    first_account_balance = page.locator("#accountTable tbody tr").first.locator("td").nth(1)
+    expect(first_account_balance).to_have_text("$515.50")
