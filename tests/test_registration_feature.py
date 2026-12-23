@@ -61,3 +61,10 @@ def test_username_already_taken(page: Page, fresh_customer):
     register_page = RegisterPage(page)
     register_page.register(user, password)
     expect(page.get_by_text("This username already exists.", exact=True)).to_be_visible()
+
+
+def test_new_user_one_account(page: Page):
+    home = HomePage(page)
+    home.open()
+    page.get_by_role("link", name="Register").click()
+
