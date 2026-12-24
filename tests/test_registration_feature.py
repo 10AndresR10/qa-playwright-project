@@ -75,3 +75,17 @@ def test_new_user_one_account(page: Page):
     expect(page.locator("#accountTable tbody a")).to_have_count(1)
     first_account_balance = page.locator("#accountTable tbody tr").first.locator("td").nth(1)
     expect(first_account_balance).to_have_text("$515.50")
+
+
+def test_input_phone_optional(page: Page):
+    home = HomePage(page)
+    home.open()
+    page.get_by_role("link", name="Register").click()
+    page.get_by_role("button", name="Register").click()
+    expect(page.get_by_text("Phone us required.")).not_to_be_visible()
+    register_page = RegisterPage(page)
+    user = str(uuid.uuid4())[:8]
+    password = "ABCD1234"
+    register_page.register(user, password, phoneNumber="")
+    expect(page.get_by_role("heading", name=f"Welcome {user}")).to_be_visible()
+    expect(page.get_by_text("Your account was created successfully. You are now logged in.", exact=True)).to_be_visible()
