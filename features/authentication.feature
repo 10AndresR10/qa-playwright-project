@@ -54,7 +54,7 @@ Feature: Login and logout
     When I log in with my username and password "Passw0rd! "
     Then I should see the error "The username and password could not be verified."
 
-  @TC_LOGIN_09 @low @edge
+  @TC_LOGIN_09 @low @edge @known_issue @BUG_01
   Scenario: Username with leading and trailing spaces
     Given I am a registered customer
     When I log in with my username surrounded by spaces and my password

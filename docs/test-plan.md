@@ -88,4 +88,4 @@ Defects found while running the suite. Tag the affected scenarios with `@known_i
 
 | ID | Area | Observed | Expected | Scenario |
 |---|---|---|---|---|
-| | | | | |
+| BUG_01 | Authentication | Logging in with spaces before and after a valid username shows the `Error!` page instead of logging in. | The username is trimmed and the customer reaches Accounts Overview. | TC_LOGIN_09 |
