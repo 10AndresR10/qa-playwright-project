@@ -93,3 +93,10 @@ def test_input_phone_optional(page: Page):
     register_page.register(user, password, phoneNumber="")
     expect(page.get_by_role("heading", name=f"Welcome {user}")).to_be_visible()
     expect(page.get_by_text("Your account was created successfully. You are now logged in.", exact=True)).to_be_visible()
+
+
+def test_names_with_accented_characters(page: Page):
+    home = HomePage(page)
+    home.open()
+    page.get_by_role("link", name="Register").click()
+    
