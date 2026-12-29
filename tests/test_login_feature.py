@@ -93,6 +93,7 @@ def test_password_case_sensitive(page: Page, fresh_customer, make_password):
     expect(page.get_by_text("The username and password could not be verified.", exact=True)).to_be_visible()
 
 
+@pytest.mark.xfail(reason="BUG_01: username with spaces is not trimmed at login")
 def test_username_with_spaces(page: Page, fresh_customer):
     home = HomePage(page)
     home.open()

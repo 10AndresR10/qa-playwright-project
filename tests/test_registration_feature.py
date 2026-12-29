@@ -1,3 +1,4 @@
+import re
 import uuid
 from playwright.sync_api import Page, expect
 
@@ -82,7 +83,7 @@ def test_input_phone_optional(page: Page):
     home.open()
     page.get_by_role("link", name="Register").click()
     page.get_by_role("button", name="Register").click()
-    expect(page.get_by_text("Phone us required.")).not_to_be_visible()
+    expect(page.get_by_text(re.compile(r"phone.*required", re.IGNORECASE))).not_to_be_visible()
     register_page = RegisterPage(page)
     user = str(uuid.uuid4())[:8]
     password = "ABCD1234"
