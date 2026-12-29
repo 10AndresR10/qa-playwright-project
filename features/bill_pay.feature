@@ -54,16 +54,16 @@ Feature: Bill pay
 
   @TC_BILL_05 @medium
   Scenario: Paying a bill reduces the account balance
-    Given my account balance is "$515.50"
+    Given my account balance is "<initial balance>"
     When I pay a bill of "10" to "Electric Co" from my account
     And I open "Accounts Overview"
-    Then my account balance should be "$505.50"
+    Then my account balance should be "<initial balance - 10>"
 
   # ---------- Negative and edge cases ----------
 
   @TC_BILL_06 @high @negative
   Scenario Outline: Invalid payment amounts are rejected
-    Given my account balance is "$515.50"
+    Given my account holds the configured initial balance
     When I fill in valid payee details
     But I enter "<amount>" as the amount
     And I click "Send Payment"

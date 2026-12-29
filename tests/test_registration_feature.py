@@ -65,6 +65,8 @@ def test_username_already_taken(page: Page, fresh_customer):
 
 
 def test_new_user_one_account(page: Page):
+    page.goto("admin.htm")
+    initial_balance = float(page.locator("#initialBalance").input_value())
     home = HomePage(page)
     home.open()
     page.get_by_role("link", name="Register").click()
@@ -74,8 +76,8 @@ def test_new_user_one_account(page: Page):
     register_page.register(user, password)
     page.get_by_role("link", name="Accounts Overview").click()
     expect(page.locator("#accountTable tbody a")).to_have_count(1)
-    first_account_balance = page.locator("#accountTable tbody tr").first.locator("td").nth(1)
-    expect(first_account_balance).to_have_text("$515.50")
+    first_account_balance = page.locator("#accountTable tbody tr").first.locator("td").nth(1)   
+    expect(first_account_balance).to_have_text(f"${initial_balance:,.2f}")
 
 
 def test_input_phone_optional(page: Page):
@@ -83,7 +85,8 @@ def test_input_phone_optional(page: Page):
     home.open()
     page.get_by_role("link", name="Register").click()
     page.get_by_role("button", name="Register").click()
-    expect(page.get_by_text(re.compile(r"phone.*required", re.IGNORECASE))).not_to_be_visible()
+    expect(page.get_by_text("First name is required.", exact=True)).to_be_visible()
+    expect(page.get_by_text(re.compile(r"phone.*required", re.IGNORECASE))).not_to_be_visible()  
     register_page = RegisterPage(page)
     user = str(uuid.uuid4())[:8]
     password = "ABCD1234"

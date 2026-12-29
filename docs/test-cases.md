@@ -41,7 +41,8 @@ Example: `@TC_TRF_05 @high @negative @edge` is test case TRF_05, high priority, 
 
 - **Steps describe behavior, not clicks on CSS selectors.** Locators belong in the page objects; the feature files should read like plain English.
 - **Background** holds the setup shared by every scenario in a file (usually "Given I am logged in as a new customer").
-- **"A new customer"** means a user registered just before the scenario with unique data. A new customer has one CHECKING account with $515.50.
+- **"A new customer"** means a user registered just before the scenario with unique data. A new customer has one CHECKING account holding the configured initial balance.
+- **`<initial balance>`** is the **Init. Balance** value on `admin.htm`, read at runtime. **`<opening deposit>`** is the minimum deposit stated on the Open New Account page, also read at runtime. Never hard-code either one: anyone using the shared demo can change its settings. Amounts such as `<initial balance - 10>` are calculated from them.
 - **Placeholders** in angle brackets, such as `<my username>`, `<my account>` and `<today in MM-DD-YYYY>`, are values known only at runtime. Steps resolve them from the test context.
 - **Spaces in Examples tables:** Gherkin trims the spaces around a table cell, and step text already wraps values in quotes, so never quote a cell. Write meaningful spaces as `<space>` (one space) or `<N spaces>`, for example `<space>10<space>` or `<4 spaces>`.
 - **Scenario Outline + Examples** are used when the same flow runs with different data (invalid logins, account types, invalid amounts).

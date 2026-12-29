@@ -31,7 +31,7 @@ Build an automated UI regression suite for ParaBank's main customer flows: regis
 ### Out of scope
 
 - The SOAP/REST web services listed on the Services page. A separate API suite could cover them later.
-- The Admin Page (`admin.htm`): changing it affects every user of the shared demo.
+- Testing or changing the Admin Page (`admin.htm`): changes affect every user of the shared demo. Tests may only read it, to get the configured initial balance.
 - Performance, load and security testing. The site is a public shared demo.
 - Visual and pixel-level testing, accessibility audits and mobile layouts.
 - Browsers other than Chromium. Firefox and WebKit can be added later through pytest-playwright's `--browser` flag.

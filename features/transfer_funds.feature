@@ -37,15 +37,15 @@ Feature: Transfer funds
 
   @TC_TRF_05 @high @negative @edge
   Scenario Outline: Transfer above the available balance is rejected
-    Given account "A" has a balance of "$415.50"
+    Given I know the current balance of account "A"
     When I transfer "<amount>" from account "A" to account "B"
     Then the transfer should be rejected for insufficient funds
     And account "A" balance should not change
 
     Examples:
-      | case                  | amount |
-      | one cent over balance | 415.51 |
-      | far over balance      | 999999 |
+      | case                  | amount             |
+      | one cent over balance | <balance A + 0.01> |
+      | far over balance      | 99999999           |
 
   @TC_TRF_06 @low @negative
   Scenario: Transfer to the same account is not allowed
@@ -75,16 +75,16 @@ Feature: Transfer funds
 
   @TC_TRF_09 @medium @edge
   Scenario Outline: Boundary amounts are transferred exactly
-    Given account "A" has a balance of "$415.50"
+    Given I know the current balance of account "A"
     When I transfer "<amount>" from account "A" to account "B"
     Then I should see the heading "Transfer Complete!"
     And account "A" balance should be "<balance A after>"
 
     Examples:
-      | case                     | amount           | balance A after |
-      | smallest unit            | 0.01             | $415.49         |
-      | surrounded by spaces     | <space>10<space> | $405.50         |
-      | exactly the full balance | 415.50           | $0.00           |
+      | case                     | amount           | balance A after    |
+      | smallest unit            | 0.01             | <balance A - 0.01> |
+      | surrounded by spaces     | <space>10<space> | <balance A - 10>   |
+      | exactly the full balance | <balance A>      | $0.00              |
 
   @TC_TRF_10 @high @edge
   Scenario: Double-clicking Transfer sends the money only once

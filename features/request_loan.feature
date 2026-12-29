@@ -55,7 +55,7 @@ Feature: Request a loan
 
   @TC_LOAN_06 @medium @edge @needs_clarification
   Scenario: Down payment larger than the account balance is denied
-    Given my account balance is "$515.50"
-    When I apply for a loan of "1000" with a down payment of "600" from my account
+    Given my account balance is "<initial balance>"
+    When I apply for a loan of "1000" with a down payment of "<initial balance + 100>" from my account
     Then the loan status should be "Denied"
     And I should see the message "You do not have sufficient funds for the given down payment."

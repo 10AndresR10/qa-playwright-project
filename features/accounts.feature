@@ -52,7 +52,7 @@ Feature: Accounts
 
   @TC_ACC_06 @medium
   Scenario: The opening deposit is moved from the funding account
-    Given my existing account has a balance of "$515.50"
+    Given my existing account has a balance of "<initial balance>"
     When I open a new "SAVINGS" account funded from my existing account
-    Then my existing account balance should be "$415.50"
-    And the new account balance should be "$100.00"
+    Then my existing account balance should be "<initial balance - opening deposit>"
+    And the new account balance should be "<opening deposit>"

@@ -56,7 +56,7 @@ Feature: Customer registration
     When I register a new customer
     And I open "Accounts Overview"
     Then I should see exactly 1 account
-    And the account balance should be "$515.50"
+    And the account balance should be "<initial balance>"
 
   # ---------- Negative and edge cases ----------
 

@@ -49,7 +49,7 @@ All field ids contain dots, so use the attribute form: `[id='customer.firstName'
 
 | Scenario | Result |
 |---|---|
-| Success | Heading **Welcome &lt;username&gt;**, text **Your account was created successfully. You are now logged in.** The user is logged in with one CHECKING account holding **$515.50**. |
+| Success | Heading **Welcome &lt;username&gt;**, text **Your account was created successfully. You are now logged in.** The user is logged in with one CHECKING account holding the configured initial balance (**Init. Balance** on `admin.htm`; $500.00 on 2026-12-28, $515.50 earlier). |
 | Passwords differ | **Passwords did not match.** |
 | Username taken | **This username already exists.** |
 
@@ -104,7 +104,7 @@ Shows `Welcome <First> <Last>` (`#leftPanel .smallText`), then the links: Open N
 | Funding account | `#fromAccountId`, filled by AJAX |
 | Button | `input[value='Open New Account']` |
 
-- **Note on the page:** A minimum of $100.00 must be deposited into this account at time of opening.
+- **Note on the page:** A minimum of $100.00 must be deposited into this account at time of opening. Read the amount from the page, don't hard-code it: the demo's settings can change (**Min. Balance** on `admin.htm` was $90 on 2026-12-28).
 - **Success:** heading **Account Opened!**, text **Congratulations, your account is now open.**, and the new number as the link `#newAccountId`.
 
 ### Transfer Funds: `transfer.htm`
