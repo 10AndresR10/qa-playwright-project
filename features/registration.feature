@@ -68,9 +68,13 @@ Feature: Customer registration
     Then the registration should be rejected
     And I should see a field error for the <field>
 
+    @known_issue @BUG_03
+    Examples:
+      | case                 | field    | value      |
+      | username only spaces | username | <4 spaces> |
+
     Examples:
       | case                   | field    | value                   |
-      | username only spaces   | username | <4 spaces>              |
       | one-character password | password | a                       |
       | 255-character username | username | <255 random characters> |
 

@@ -90,3 +90,4 @@ Defects found while running the suite. Tag the affected scenarios with `@known_i
 |---|---|---|---|---|
 | BUG_01 | Authentication | Logging in with spaces before and after a valid username shows the `Error!` page instead of logging in. | The username is trimmed and the customer reaches Accounts Overview. | TC_LOGIN_09 |
 | BUG_02 | Registration | Registering with accented letters in the name (`José` / `Ñúñez`) shows an `HTTP Status 400 – Bad Request` page ("Character decoding failed") instead of the success message. | The account is created and the left panel shows `Welcome José Ñúñez`. | TC_REG_10 |
+| BUG_03 | Registration | Registering with a username made only of spaces creates the account and shows the `Welcome` page. Reusing the same number of spaces shows "This username already exists." | The registration is rejected with the error "Username is required." | TC_REG_07 (username only spaces) |

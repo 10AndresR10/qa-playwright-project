@@ -107,3 +107,17 @@ def test_names_with_accented_characters(page: Page):
     register_page.register(user, password, phoneNumber="72738382", firstname="José", lastname="Ñúñez")
     expect(page.get_by_text("Your account was created successfully. You are now logged in.")).to_be_visible()
     expect(page.locator("#leftPanel .smallText")).to_have_text("Welcome José Ñúñez")
+
+
+@pytest.mark.parametrize("Username, Password, expected_result",
+    [
+        pytest.param(" "*4, "ABCD1234", "Username is required.",
+                     marks=pytest.mark.xfail(reason="BUG_03: username with only spaces is accepted at registration")),
+    ])
+def test_invalid_registration_input(page: Page, Username, Password, expected_result):
+    home = HomePage(page)
+    home.open()
+    page.get_by_role("link", name="Register").click()
+    registerpage = RegisterPage(page)
+    registerpage.register(username=Username, password=Password)
+    expect(page.get_by_text(expected_result, exact=True)).to_be_visible()
