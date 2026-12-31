@@ -8,9 +8,9 @@ class RegisterPage:
     def open(self):
         self.page.goto("register.htm")
 
-    def register(self, username, password, confirm_password=None, phoneNumber="3019999999"):
-        self.page.locator("input[id='customer.firstName']").fill("Test")
-        self.page.locator("input[id='customer.lastName']").fill("User")
+    def register(self, username, password, confirm_password=None, phoneNumber="3019999999", firstname="Test", lastname="User"):
+        self.page.locator("input[id='customer.firstName']").fill(firstname)
+        self.page.locator("input[id='customer.lastName']").fill(lastname)
         self.page.locator("input[id='customer.address.street']").fill("Steet false 123")
         self.page.locator("input[id='customer.address.city']").fill("Sprinfield")
         self.page.locator("input[id='customer.address.state']").fill("Hawaii")

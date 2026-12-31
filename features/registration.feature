@@ -88,7 +88,7 @@ Feature: Customer registration
     And I click "Register"
     Then I should see the heading "Welcome user<unique>"
 
-  @TC_REG_10 @medium @edge
+  @TC_REG_10 @medium @edge @known_issue @BUG_02
   Scenario: Names with accented characters are accepted
     When I fill in the registration form with valid data
     But I set the first name to "José" and the last name to "Ñúñez"

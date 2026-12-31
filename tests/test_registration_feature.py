@@ -1,6 +1,7 @@
 import re
 import uuid
 from playwright.sync_api import Page, expect
+import pytest
 
 from pages.home_page import HomePage
 from pages.register_page import RegisterPage
@@ -95,8 +96,14 @@ def test_input_phone_optional(page: Page):
     expect(page.get_by_text("Your account was created successfully. You are now logged in.", exact=True)).to_be_visible()
 
 
+@pytest.mark.xfail(reason="BUG_02: accented characters in names return HTTP 400 at registration")
 def test_names_with_accented_characters(page: Page):
     home = HomePage(page)
     home.open()
     page.get_by_role("link", name="Register").click()
-    
+    user = str(uuid.uuid4())[:8]
+    password = "ABCD1234"
+    register_page = RegisterPage(page)
+    register_page.register(user, password, phoneNumber="72738382", firstname="José", lastname="Ñúñez")
+    expect(page.get_by_text("Your account was created successfully. You are now logged in.")).to_be_visible()
+    expect(page.locator("#leftPanel .smallText")).to_have_text("Welcome José Ñúñez")
