@@ -26,8 +26,9 @@ def test_login_successful(page: Page, fresh_customer):
     home.login(user, password)
     expect(page.get_by_text("Welcome Test User", exact=True)).to_be_visible()
     expect(page.get_by_role("heading", name="Accounts Overview")).to_be_visible()
+    
 
-
+@pytest.mark.xfail(reason="BUG_04: wrong password logs in instead of showing an error")
 def test_login_wrong_password(page: Page, fresh_customer):
     home = HomePage(page)
     home.open()
@@ -53,7 +54,8 @@ def test_logout_successful(page: Page, fresh_customer):
 @pytest.mark.parametrize(
     "username, password, error",
     [
-        ("no_such_user_xyz", "ABCD1234", "The username and password could not be verified."),
+        pytest.param("no_such_user_xyz", "ABCD1234", "The username and password could not be verified.",
+                     marks=pytest.mark.xfail(reason="BUG_04: unknown username logs in instead of showing an error")),
         ("", "", "Please enter a username and password."),
     ],
     ids=["unknown username", "empty fields"],
@@ -82,6 +84,7 @@ def test_account_pages_blocked_after_logout(page: Page, fresh_customer):
     expect(page.get_by_role("heading", name="Customer Login")).to_be_visible()
 
 
+@pytest.mark.xfail(reason="BUG_04: password in the wrong letter case logs in")
 def test_password_case_sensitive(page: Page, fresh_customer, make_password):
     home = HomePage(page)
     home.open()

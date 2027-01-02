@@ -19,10 +19,14 @@ Feature: Login and logout
     When I log in with username "<username>" and password "<password>"
     Then I should see the error "<error>"
 
+    @known_issue @BUG_04
     Examples:
       | case             | username         | password       | error                                             |
       | wrong password   | <registered>     | wrong_password | The username and password could not be verified. |
       | unknown username | no_such_user_xyz | any_password   | The username and password could not be verified. |
+
+    Examples:
+      | case             | username         | password       | error                                             |
       | empty fields     |                  |                | Please enter a username and password.             |
 
   @TC_LOGIN_05 @high @smoke
@@ -42,7 +46,7 @@ Feature: Login and logout
 
   # ---------- Negative and edge cases ----------
 
-  @TC_LOGIN_07 @medium @negative
+  @TC_LOGIN_07 @medium @negative @known_issue @BUG_04
   Scenario: Password is case-sensitive
     Given I am a registered customer whose password contains letters
     When I log in with my username and my password with the letters in a different case
