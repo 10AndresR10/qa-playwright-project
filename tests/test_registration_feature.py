@@ -1,4 +1,6 @@
+import random
 import re
+import string
 import uuid
 from playwright.sync_api import Page, expect
 import pytest
@@ -113,6 +115,7 @@ def test_names_with_accented_characters(page: Page):
     [
         pytest.param(" "*4, "ABCD1234", "Username is required.",
                      marks=pytest.mark.xfail(reason="BUG_03: username with only spaces is accepted at registration")),
+        ("".join(random.choices(string.ascii_lowercase, k=255)), "ABCD1234", "This username already exists.")
     ])
 def test_invalid_registration_input(page: Page, Username, Password, expected_result):
     home = HomePage(page)
