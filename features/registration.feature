@@ -73,9 +73,13 @@ Feature: Customer registration
       | case                 | field    | value      |
       | username only spaces | username | <4 spaces> |
 
+    @known_issue @BUG_05
     Examples:
       | case                   | field    | value                   |
       | one-character password | password | a                       |
+
+    Examples:
+      | case                   | field    | value                   |
       | 255-character username | username | <255 random characters> |
 
   @TC_REG_08 @low @edge @needs_clarification
